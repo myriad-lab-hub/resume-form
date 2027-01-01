@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume form</title>
+<meta name="description" content="Fill in your details, preview your resume, then send the details to have your files made.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#e3ecf0,#1b2930);--line:light-dark(#8fa3ad,#587080);--mute:light-dark(#46565f,#a9bac3);--red:light-dark(#d5100a,#ff6b60);--btn:#d5100a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header .wrap{border-top:0;padding-bottom:20px}
+header .wrap::before{content:"";display:block;width:44px;height:14px;background:var(--btn);margin-bottom:18px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,44px)}h2{font-size:22px}
+p{margin:6px 0;max-width:68ch}.mute{color:var(--mute);font-size:14px}
+.pick{background:var(--soft);padding:18px 0}
+#designs{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 10px}
+#designs button{flex:1 0 116px;max-width:180px;padding:8px;background:var(--bg);border:2px solid transparent;text-align:left;font-size:14px;font-weight:600}
+#designs button[aria-pressed=true]{border-color:var(--red)}
+#designs svg{display:block;width:100%;height:auto;background:#fff;margin-bottom:6px;box-shadow:0 0 0 1px #0002}
+.opts{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:8px}
+#colors{display:flex;gap:4px}
+#colors button{width:44px;padding:0;background:none;border:0;display:grid;place-items:center}
+#colors i{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px #fff8}
+#colors [aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:3px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;padding-top:28px;padding-bottom:110px;align-items:start}
+section{border-top:1px solid var(--line);padding:16px 0 24px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mute);font-size:13px}
+input,textarea,select{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 11px;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px}
+textarea{resize:vertical}
+.opts label{display:flex;align-items:center;gap:8px}.opts select{margin:0;width:auto}
+button{min-height:44px;padding:8px 16px;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--btn);border-color:var(--btn);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.item{background:var(--soft);padding:14px;margin:12px 0}.item .g{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+aside{position:sticky;top:16px}
+#pages{max-height:calc(100vh - 130px);overflow:auto;background:var(--soft);padding:16px}
+#pages svg{display:block;width:100%;height:auto;background:#fff;margin-bottom:14px;box-shadow:0 2px 10px #0004}
+#pages{user-select:none;-webkit-user-select:none}
+#msg{min-height:24px;font-size:14px}#lost,#store{color:var(--red);font-size:14px;font-weight:600}
+summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#tips{margin:0 0 12px;padding-left:20px;font-size:14px;overflow-wrap:anywhere}
+.bar{display:none}
+@media(max-width:680px){main.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}#pages{max-height:none}
+.bar{display:flex;gap:8px;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.bar button{flex:1}}
+</style></head><body>
+<header><div class="wrap"><h1>Resume form</h1>
+<p>Fill in the form, pick a design, then tap <b>Copy my details</b> and send it to me in chat. After payment I send your PDF and Word files.</p>
+<p id="price"></p><p class="mute">No login needed. Your details stay on this device until you send them.</p>
+<div class="row"><button id="fresh">Clear the form</button><button id="undo" hidden>Undo</button><span class="mute" id="samp" hidden></span></div><p id="store" role="alert" hidden></p></div></header>
+<div class="pick"><div class="wrap"><p class="mute" style="margin:0 0 6px 4px">13 designs. Scroll sideways to see them all.</p><div id="designs" role="group" aria-label="Design"></div>
+<div class="opts"><div id="colors" role="group" aria-label="Colour"></div>
+<label for="paper">Paper <select id="paper"><option value="a4">A4</option><option value="letter">Letter (short)</option></select></label></div></div></div>
+<main class="wrap"><form id="form" autocomplete="off"></form>
+<aside id="side"><div class="row" style="margin:0 0 8px"><button class="go cp">Copy my details</button></div><textarea id="out" rows="4" readonly hidden aria-label="Your details"></textarea><p id="msg" role="status">Loading the PDF maker…</p><p id="lost" role="alert" hidden></p><p class="mute" id="left"></p><details id="chk" hidden><summary id="chkt">Writing check</summary><ul id="tips"></ul></details><div id="pages" tabindex="0" aria-label="Resume preview"></div></aside></main>
+<div class="bar"><button id="see">Preview</button><button class="go cp">Copy my details</button></div>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.1/dist/jspdf.umd.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DES=[['std','Standard'],['simple','Simple'],['classic','Classic'],['sidebar','Sidebar'],['banner','Banner'],['timeline','Timeline'],['split','Two-column'],
+ ['ats','Plain ATS'],['boxed','Boxed'],['labels','Side labels'],['frame','Framed'],['centered','Centered'],['stripe','Stripe']];
+const COL=[['#262626','Black'],['#1f3a5f','Navy'],['#0d6868','Teal'],['#8a1c2c','Maroon'],['#2f6b3a','Green'],['#5b3a6e','Plum']];
+const BLANK={work:{title:'',company:'',location:'',dates:'',details:'',tools:''},projects:{name:'',tools:'',details:''},edu:{school:'',course:'',dates:''},refs:{name:'',role:'',contact:''}};
+const SAMPLE={name:'Ana Reyes Santos',job:'Cashier / Service Crew',level:'junior',links:'',jobpost:'',projects:[],phone:'0900 555 0142',email:'ana.santos@example.com',address:'Quezon City, Metro Manila',photo:'',
+summary:'Cashier with two years of experience in a busy grocery store and fast-food counter. Accurate with cash and card payments, and available for shifting schedules.',
+work:[{title:'Cashier',company:'Masagana Grocery',location:'Quezon City',tools:'POS system, GCash, card terminal',dates:'June 2024 – Dec 2026',details:'Processed cash and card payments for about 80 grocery customers per shift\nBalanced the cash drawer at the end of all 5 shifts each week\nTrained 2 new cashiers on the POS system'},{title:'Service Crew',company:'Kusina Express',location:'Quezon City',tools:'',dates:'May 2023 – May 2024',details:'Served about 60 fast-food customers per shift at the counter\nKept the dining area and prep station clean'}],
+edu:[{school:'San Isidro Senior High School',course:'Accountancy, Business and Management (ABM)',dates:'2021 – 2023'}],
+skills:'POS operation\nCash handling\nCustomer service\nInventory counting\nEnglish and Filipino',training:'Food Safety Basics seminar, 2023',personal:'',refs:[{name:'Marco Dela Cruz',role:'Store Supervisor, Masagana Grocery',contact:'0900 555 0178'}]};
+const empty=()=>({level:'junior',links:'',jobpost:'',projects:[],name:'',job:'',phone:'',email:'',address:'',photo:'',summary:'',work:[{...BLANK.work}],edu:[{...BLANK.edu}],skills:'',training:'',personal:'',refs:[]});
+let S={d:SAMPLE,design:'simple',color:COL[1][0],paper:'a4',sample:false},prev=null,result=null,timer=0,meas=null,downloads=null;
+const KEY='resume-form-1';
+const PRICE='₱125'; // change your price here, or '' to hide it
+
+/* ---------- layout: one set of drawing steps feeds both preview and PDF ---------- */
+const clean=s=>String(s||'').replace(/₱\s*/g,'PHP ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\t/g,' ').replace(/[^\n\x20-\x7e\xa1-\xff–—•…]/g,'');
+const dropped=d=>{const t=JSON.stringify({...d,photo:'',jobpost:''},(k,v)=>typeof v==='string'?v.replace(/[₱‘’“”\t\r\n]/g,''):v),all=[];JSON.parse(t,(k,v)=>{if(typeof v==='string')all.push(...(v.match(/[^\x20-\x7e\xa1-\xff–—•…]/gu)||[]));return v});return [...new Set(all)].filter(c=>c.trim()&&!/[\u200b-\u200f\ufe0f]/.test(c))};
+const lines=s=>clean(s).split('\n').map(x=>x.replace(/^\s*[•\-*]\s*/,'').trim()).filter(Boolean);
+const tint=(h,a)=>'#'+[1,3,5].map(i=>Math.round(255-(255-parseInt(h.slice(i,i+2),16))*a).toString(16).padStart(2,'0')).join('');
+const norm=s=>clean(s).replace(/\s+(-|–|—|to)\s+/g,' – ').replace(/\b(current|now|ongoing)\b/gi,'Present').trim();
+function blocks(d){
+  const B=[],add=(k,o)=>B.push({k,...o}),any=o=>Object.values(o).some(v=>v.trim()),dot=x=>x.replace(/\.+$/,'');
+  add('name',{s:clean(d.name).trim()||'Your name'});
+  const c=[d.email,d.phone,...d.links.split('\n')].map(x=>clean(x).trim().replace(/^https?:\/\/(www\.)?/,'')).filter(Boolean);if(c.length)add('contact',{s:c.join('   |   ')});
+  const sec={
+   summary:()=>{if(d.level==='senior'&&d.summary.trim()){add('head',{s:'Summary'});add('text',{s:d.summary.trim()})}},
+   skills:()=>{const a=lines(d.skills);if(a.length){add('head',{s:'Skills'});add('text',{s:a.join(', ')})}},
+   work:()=>{const a=d.work.filter(any);if(a.length){add('head',{s:'Experience'});for(const e of a){add('row',{a:e.title||e.company,b:[e.title?e.company:'',e.location].filter(x=>x.trim()).join(' – '),d:norm(e.dates)});lines(e.details).forEach(l=>add('bullet',{s:dot(l)}));if(e.tools.trim())add('tech',{s:'Tools: '+e.tools.trim()})}}},
+   projects:()=>{const a=d.projects.filter(any);if(a.length){add('head',{s:'Projects'});for(const e of a){add('row',{a:e.name,b:'',d:''});lines(e.details).forEach(l=>add('bullet',{s:dot(l)}));if(e.tools.trim())add('tech',{s:'Tools: '+e.tools.trim()})}}},
+   edu:()=>{const a=d.edu.filter(any);if(a.length){add('head',{s:'Education'});for(const e of a)add('row',{a:e.school||e.course,b:e.school?e.course:'',d:norm(e.dates).split(' – ').pop()})}},
+   training:()=>{const a=lines(d.training);if(a.length){add('head',{s:'Certifications'});a.forEach(l=>add('bullet',{s:dot(l)}))}}};
+  (d.level==='junior'?['edu','skills','work','projects','training']:['summary','skills','work','projects','edu','training']).forEach(n=>sec[n]());
+  return B}
+function standard(d,paper){
+  const [W,H]=paper==='a4'?[595.28,841.89]:[612,792],M=54,w=W-2*M,pg=[[]];let y=M,p=0;
+  const font=b=>meas.setFont('helvetica',b===2?'italic':b?'bold':'normal');
+  const width=(s,z,b)=>{font(b);meas.setFontSize(z);return meas.getTextWidth(s)};
+  const room=h=>{if(y+h>H-M){p++;pg.push([]);y=M}};
+  const at=(s,x,z,b,c='#000000')=>pg[p].push({t:'x',s,x,y:y+z*.95,z,b:b===1,i:b===2,c,w:width(s,z,b)});
+  const para=(s,o={})=>{const z=o.z||10.5,b=o.b||0,x=M+(o.x||0);font(b);meas.setFontSize(z);for(const l of meas.splitTextToSize(clean(s),(o.w||w-(o.x||0))*.99)){room(13);at(l,o.c?M+(w-width(l,z,b))/2:x,z,b,o.col);y+=o.lh||13}};
+  for(const o of blocks(d)){
+    if(o.k==='name'){para(o.s,{z:16,b:1,c:1,lh:21})}
+    else if(o.k==='contact')para(o.s,{c:1});
+    else if(o.k==='head'){y+=10;room(48);para(o.s,{z:11.5,b:1,lh:15});pg[p].push({t:'r',x:M,y,w,h:1,c:'#000000'});y+=5}
+    else if(o.k==='row'){y+=3;room(28);const a=clean(o.a),b=clean(o.b),dw=o.d?width(o.d,10.5,0):0;if(o.d)at(o.d,M+w-dw,10.5,0);const aw=width(a,10.5,1),max=w-(dw?dw+12:0);
+      if(b&&aw+width(',  '+b,10.5,0)<=max){at(a,M,10.5,1);at(',  '+b,M+aw,10.5,0);y+=13}else{para(a,{b:1,w:max});if(b)para(b)}}
+    else if(o.k==='bullet'){room(13);at('•',M+3,10.5,0);para(o.s,{x:14});y+=2}
+    else if(o.k==='tech')para(o.s,{z:9.5,b:2,col:'#505050'});
+    else para(o.s)}
+  return {W,H,pg,font:'helvetica'}}
+function checks(d,pages){
+  const out=[],b=[...d.work,...d.projects].flatMap(e=>lines(e.details)),q=l=>`“${l.length>45?l.slice(0,45)+'…':l}”`;
+  if(!d.email.trim()||!d.phone.trim())out.push('Add both an email and a phone number.');
+  for(const l of b){const w=(l.match(/\b(responsible for|helped|worked on|assisted|handled|utilized|participated in|was involved|spearheaded|orchestrated|leveraged)\b/i)||[])[0];
+    if(w)out.push(`Replace “${w}” with a clearer verb in ${q(l)}`);
+    else if(!/^(\w+ed|built|led|made|took|kept|ran|sold|oversaw|wrote|drove|held|won)\b/i.test(l))out.push(`Start with a past-tense action verb: ${q(l)}`);
+    if(/\b(I|my|we|our|me)\b/i.test(l))out.push(`Remove “I / my / we” from ${q(l)}`);
+    if(l.length>190)out.push(`Too long, split in two: ${q(l)}`)}
+  const n=b.filter(l=>/\d/.test(l)).length;if(b.length&&n<b.length/2)out.push(`Only ${n} of ${b.length} bullets have a number. Ask how many customers, items or people.`);
+  if(pages>(d.level==='junior'?1:2))out.push(`Runs to ${pages} pages. Cut older or weaker bullets.`);
+  const stop=new Set('with that this from will must have your their they them able ability about been being were what when which while work working looking hiring apply applicant applicants skills skill candidate requirements qualifications responsibilities preferred experience least years year good well other also into such more than job position company team should would could who can are the and for our you'.split(' '));
+  const words=s=>s.toLowerCase().match(/[a-z][a-z+#]{3,}/g)||[],have=new Set(words([d.skills,d.training,d.summary,...d.work.map(e=>e.title+' '+e.details+' '+e.tools),...d.projects.map(e=>e.details+' '+e.tools),...d.edu.map(e=>e.course)].join(' '))),count={};
+  words(d.jobpost).forEach(w=>{if(!stop.has(w))count[w]=(count[w]||0)+1});
+  const miss=Object.keys(count).sort((a,b)=>count[b]-count[a]).filter(w=>!have.has(w)).slice(0,10);if(miss.length)out.push(`In the job post but not the resume (add only if true): ${miss.join(', ')}`);
+  return out}
+function layout(d,id,col,paper,k){
+  if(id==='ats')col='#000000';
+  const [W,H]=paper==='a4'?[595.28,841.89]:[612,792],M=46,font=id==='classic'?'times':'helvetica',pg=[[]];
+  const put=(p,o)=>{while(pg.length<=p)pg.push([]);pg[p].push(o)};
+  const width=(s,z,b)=>{meas.setFont(font,b?'bold':'normal');meas.setFontSize(z);return meas.getTextWidth(s)};
+  const wrap=(s,z,b,w)=>{w*=.985;const out=[];for(const para of clean(s).split('\n')){let cur='';for(let word of para.split(/\s+/).filter(Boolean)){
+    const t=cur?cur+' '+word:word;if(width(t,z,b)<=w){cur=t;continue}if(cur)out.push(cur);
+    while(width(word,z,b)>w&&word.length>1){let n=word.length-1;while(n>1&&width(word.slice(0,n),z,b)>w)n--;out.push(word.slice(0,n));word=word.slice(n)}cur=word}if(cur)out.push(cur)}return out};
+  const flow=(x,w,y,c='#222222',m='#555555')=>({x,w,y,p:0,c,m});
+  const room=(f,h)=>{if(f.y+h>H-M+6){f.p++;f.y=M}};
+  const txt=(f,s,o={})=>{const z=(o.z||10.2)*k,lh=z*(o.lh||1.38);for(const l of wrap(s,z,o.b,o.w||f.w)){room(f,lh);const tw=width(l,z,o.b);
+    put(f.p,{t:'x',s:l,z,b:!!o.b,c:o.c||f.c,w:tw,x:o.al==='c'?f.x+(f.w-tw)/2:f.x,y:f.y+z*.95});f.y+=lh}};
+  const rule=(f,c,h=.8)=>put(f.p,{t:'r',x:f.x,y:f.y,w:f.w,h,c});
+  const head=(f,s)=>{if(f.lab){f.y=Math.max(f.y,f.p===f.lp?f.min:0)}f.y+=11*k;room(f,58*k);
+    if(f.lab){put(f.p,{t:'r',x:M,y:f.y,w:W-2*M,h:.8,c:tint(col,.35)});f.y+=7*k;const y=f.y,x=f.x,w=f.w;f.x=M;f.w=112;txt(f,s,{z:11.5,b:1,c:col});f.min=f.y;f.lp=f.p;f.x=x;f.w=w;f.y=y;return}
+    if(id==='boxed'){const h=20*k;put(f.p,{t:'r',x:f.x,y:f.y,w:f.w,h,c:tint(col,.14)});f.y+=3*k;f.x+=8;txt(f,s,{z:11.5,b:1,c:col});f.x-=8;f.y+=2*k}
+    else if(id==='centered'){txt(f,s,{z:12.5,b:1,c:col,al:'c'});f.y+=2;put(f.p,{t:'r',x:f.x+f.w/2-18,y:f.y,w:36,h:2,c:col});f.y+=2}
+    else if(id==='ats'||id==='stripe'){txt(f,s.toUpperCase(),{z:11,b:1,c:col});f.y+=1;if(id==='ats')rule(f,col)}
+    else if(id==='classic'){txt(f,s.toUpperCase(),{z:11,b:1,c:col,al:'c'});f.y+=1;rule(f,col)}
+    else if(f.dark){txt(f,s,{z:12,b:1,c:'#ffffff'});f.y+=1;rule(f,'#ffffff',.6)}
+    else{txt(f,s,{z:12.5,b:1,c:col});if(id!=='split'){f.y+=1;rule(f,id==='banner'?tint(col,.35):col)}}
+    f.y+=6*k};
+  const bullets=(f,s)=>{for(const l of lines(s)){const z=10.2*k;room(f,z*1.38);put(f.p,{t:'x',s:'•',z,b:false,c:f.c,w:width('•',z),x:f.x+2,y:f.y+z*.95});f.x+=12;f.w-=12;txt(f,l);f.x-=12;f.w+=12}};
+  const entry=(f,a,b,dt,det)=>{dt=clean(dt).trim();room(f,(b?30:16)*k+(det?14*k:0));const z=9.5*k,tl=id==='timeline',wide=f.w>300;
+    if(tl){const y=f.y,p=f.p,w=f.w;if(dt){f.w=100;txt(f,dt,{z:9.5,c:f.m});}const y2=f.y,p2=f.p;f.w=w-114;f.x+=114;f.y=y;f.p=p;
+      if(a)txt(f,a,{z:11,b:1});if(b)txt(f,b,{c:f.m});if(det)bullets(f,det);f.x-=114;f.w=w;if(f.p===p2)f.y=Math.max(f.y,y2)}
+    else{let tw=0;if(dt&&wide){tw=width(dt,z);put(f.p,{t:'x',s:dt,z,b:false,c:f.m,w:tw,x:f.x+f.w-tw,y:f.y+11*k*.95})}
+      const y=f.y;if(a)txt(f,a,{z:11,b:1,w:f.w-(tw?tw+12:0)});if(tw&&f.y===y)f.y+=15*k;if(b)txt(f,b,{c:f.m});if(dt&&!wide)txt(f,dt,{z:9.5,c:f.m});if(det)bullets(f,det)}
+    f.y+=7*k};
+  const any=o=>Object.values(o).some(v=>v.trim());
+  const place=e=>[e.title?e.company:'',e.location].filter(x=>x.trim()).join(', ');
+  const contact=[d.phone,d.email,d.address,...d.links.split('\n')].map(x=>clean(x).trim()).filter(Boolean);
+  const sec={
+    summary:f=>{if(d.summary.trim()){head(f,'Profile');txt(f,d.summary)}},
+    work:f=>{const a=d.work.filter(any);if(a.length){head(f,'Work experience');a.forEach(e=>entry(f,e.title||e.company,place(e),e.dates,e.details+(e.tools.trim()?'\nTools: '+e.tools:'')))}},
+    projects:f=>{const a=d.projects.filter(any);if(a.length){head(f,'Projects');a.forEach(e=>entry(f,e.name,'','',e.details+(e.tools.trim()?'\nTools: '+e.tools:'')))}},
+    edu:f=>{const a=d.edu.filter(any);if(a.length){head(f,'Education');a.forEach(e=>entry(f,e.school||e.course,e.school?e.course:'',e.dates))}},
+    skills:f=>{const a=lines(d.skills);if(a.length){head(f,'Skills');f.w<300?bullets(f,d.skills):txt(f,a.join('  •  '))}},
+    training:f=>{if(lines(d.training).length){head(f,'Trainings and certificates');bullets(f,d.training)}},
+    personal:f=>{if(lines(d.personal).length){head(f,'Personal details');lines(d.personal).forEach(l=>txt(f,l))}},
+    refs:f=>{const a=d.refs.filter(any);if(a.length){head(f,'Character references');a.forEach(r=>{room(f,44*k);if(r.name)txt(f,r.name,{b:1});if(r.role)txt(f,r.role,{c:f.m});if(r.contact)txt(f,r.contact,{c:f.m});f.y+=6*k})}},
+    contact:f=>{if(contact.length){head(f,'Contact');contact.forEach(c=>{txt(f,c);f.y+=3*k})}}};
+  const all=(f,a)=>a.forEach(n=>sec[n](f)),ph=(x,y,s)=>d.photo&&put(0,{t:'i',x,y,w:s,h:s,src:d.photo});
+  const name=clean(d.name).trim()||'Your name',body=['summary','work','projects','edu','skills','training','personal','refs'];
+  if(id==='sidebar'){const sw=190,f=flow(22,sw-44,M,'#ffffff','#ffffff'),g=flow(sw+28,W-sw-28-40,M);f.dark=1;
+    if(d.photo){ph(35,M,120);f.y=M+126}all(f,['contact','skills','personal','refs']);
+    txt(g,name,{z:25,b:1,c:col,lh:1.15});if(d.job)txt(g,d.job,{z:12.5,c:g.m});all(g,['summary','work','projects','edu','training']);
+    pg.forEach(p=>p.unshift({t:'r',x:0,y:0,w:sw,h:H,c:col}))}
+  else if(id==='banner'){const f=flow(M,W-2*M-(d.photo?104:0),34,'#ffffff','#ffffff');txt(f,name,{z:26,b:1,lh:1.15});if(d.job)txt(f,d.job,{z:13});f.y+=5*k;txt(f,contact.join('   |   '),{z:9.8});
+    const h=Math.max(f.y+20,d.photo?126:0);pg[0].unshift({t:'r',x:0,y:0,w:W,h,c:col});ph(W-M-86,(h-86)/2,86);const g=flow(M,W-2*M,h+8);all(g,body)}
+  else if(id==='ats'){const f=flow(M,W-2*M,M-4,'#000000','#222222');txt(f,name,{z:22,b:1,lh:1.15});if(d.job)txt(f,d.job,{z:12});txt(f,contact.join('   |   '),{z:10});all(f,['summary','skills','work','projects','edu','training','personal','refs'])}
+  else if(id==='labels'){const f=flow(M,W-2*M-(d.photo?96:0),M-4);txt(f,name,{z:27,b:1,c:col,lh:1.15});if(d.job)txt(f,d.job,{z:12.5,c:f.m});f.y+=3*k;txt(f,contact.join('   |   '),{z:9.8});ph(W-M-84,M-6,84);
+    const g=flow(M+126,W-2*M-126,Math.max(f.y,d.photo?M+80:0)+2);g.lab=1;all(g,body)}
+  else{const c=id==='classic'||id==='frame'||id==='centered',r=d.photo?96:0,f=flow(c?M+r:M,W-2*M-(c?2*r:r),M-4),o=c?{al:'c'}:{};
+    txt(f,name,{z:id==='timeline'?28:25,b:1,c:col,lh:1.15,...o});if(d.job)txt(f,d.job,{z:12.5,c:f.m,...o});f.y+=3*k;txt(f,contact.join('   |   '),{z:9.8,...o});
+    ph(W-M-84,M-6,84);const y=Math.max(f.y,d.photo?M+80:0)+2;
+    if(id==='split'){const rw=168,g=flow(M,W-2*M-rw-30,y+8),s=flow(W-M-rw+12,rw-24,y+8);all(g,['summary','work','projects','edu']);all(s,['skills','training','personal','refs']);
+      if(s.p||s.y>y+9)pg.forEach((p,i)=>{if(i<=s.p){const top=i?M-12:y+10;p.unshift({t:'r',x:W-M-rw,y:top,w:rw,h:(i===s.p?s.y+10:H-M+12)-top,c:tint(col,.1)})}})}
+    else all(flow(M,W-2*M,y),body)}
+  if(id==='frame')pg.forEach(p=>[[20,20,W-40,2],[20,H-22,W-40,2],[20,20,2,H-40],[W-22,20,2,H-40]].forEach(([x,y,w,h])=>p.unshift({t:'r',x,y,w,h,c:col})));
+  if(id==='stripe')pg.forEach(p=>p.unshift({t:'r',x:0,y:0,w:16,h:H,c:col}));
+  return {W,H,pg,font}}
+function fit(d,id,col,paper){if(id==='std')return standard(d,paper);let r;for(const k of [1,.96,.92,.88,.84]){r=layout(d,id,col,paper,k);if(r.pg.length===1)return r}return layout(d,id,col,paper,1)}
+const svg=(r,p)=>`<svg viewBox="0 0 ${r.W} ${r.H}" aria-hidden="true">`+p.map(o=>o.t==='r'?`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.c}"/>`:o.t==='i'?`<image x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" href="${esc(o.src)}"/>`:`<text x="${o.x}" y="${o.y}" font-size="${o.z}" fill="${o.c}" textLength="${o.w}" lengthAdjust="spacingAndGlyphs" font-family="${r.font==='times'?"'Times New Roman',Tinos,serif":'Helvetica,Arial,sans-serif'}" ${o.b?'font-weight="700"':''} ${o.i?'font-style="italic"':''}>${esc(o.s)}</text>`).join('')+`<g fill="#d5100a" fill-opacity=".2" font-family="Arial" font-weight="700" font-size="64" text-anchor="middle" pointer-events="none">${[.22,.5,.78].map(y=>`<text x="${r.W/2}" y="${r.H*y}" transform="rotate(-30 ${r.W/2} ${r.H*y})">PREVIEW ONLY</text>`).join('')}</g></svg>`;
+/* ---------- form ---------- */
+const fld=(p,l,o={})=>{const v=p.split('.').reduce((a,b)=>a[b],S.d),id='f-'+p.replace(/\./g,'-');
+  return `<label class="${o.full?'full':''}" for="${id}">${l}${o.h?` <small>${o.h}</small>`:''}${o.r?`<textarea id="${id}" data-p="${p}" rows="${o.r}">${esc(v)}</textarea>`:`<input id="${id}" data-p="${p}" type="${o.t||'text'}" value="${esc(v)}">`}</label>`};
+const LISTS={work:['Work experience','Add a job',i=>fld(`work.${i}.title`,'Position')+fld(`work.${i}.dates`,'Dates')+fld(`work.${i}.company`,'Company')+fld(`work.${i}.location`,'City or “Remote”')+fld(`work.${i}.details`,'What they did',{h:'one per line: action verb + task + what kind of business + number',r:5,full:1})+builder(i)+fld(`work.${i}.tools`,'Tools or systems used',{h:'optional',full:1})],
+ edu:['Education','Add a school',i=>fld(`edu.${i}.school`,'School',{full:1})+fld(`edu.${i}.course`,'Course or strand')+fld(`edu.${i}.dates`,'Years')],
+ projects:['Projects','Add a project',i=>fld(`projects.${i}.name`,'Project name',{full:1})+fld(`projects.${i}.details`,'What was built or done',{h:'one per line',r:3,full:1})+fld(`projects.${i}.tools`,'Tools used',{full:1})],
+ refs:['Character references','Add a reference',i=>fld(`refs.${i}.name`,'Name')+fld(`refs.${i}.contact`,'Contact number')+fld(`refs.${i}.role`,'Position and company',{full:1})]};
+const VERBS=['Served','Processed','Managed','Prepared','Organized','Resolved','Trained','Supervised','Built','Developed','Created','Recorded','Maintained','Reduced','Increased','Delivered'];
+const builder=i=>`<div class="full g" style="margin:0"><label for="bv${i}">Bullet helper: verb<select id="bv${i}">${VERBS.map(v=>`<option>${v}</option>`).join('')}</select></label><label for="bw${i}">What<input id="bw${i}" placeholder="grocery customers at checkout"></label><label class="full" for="bn${i}">Number or result<input id="bn${i}" placeholder="about 80 per shift"></label><div class="full"><button type="button" data-a="bullet" data-k="work" data-i="${i}">Add as bullet</button></div></div>`;
+const list=k=>`<section><h2>${LISTS[k][0]}</h2>${S.d[k].map((_,i)=>`<div class="item"><div class="g">${LISTS[k][2](i)}</div><div class="row">${i?`<button type="button" data-a="up" data-k="${k}" data-i="${i}">Move up</button>`:''}<button type="button" data-a="del" data-k="${k}" data-i="${i}">Remove</button></div></div>`).join('')}<button type="button" data-a="add" data-k="${k}" id="add-${k}">${LISTS[k][1]}</button></section>`;
+function form(){$('form').innerHTML=`<section><h2>Contact</h2><div class="g">${fld('name','Full name',{full:1})+fld('job','Job applying for',{full:1})+fld('phone','Phone',{t:'tel'})+fld('email','Email',{t:'email'})+fld('address','City or address',{full:1})+fld('links','LinkedIn, GitHub or portfolio',{h:'optional, one per line',r:2,full:1})}
+<label class="full" for="f-level">Experience level<select id="f-level" data-p="level">${[['junior','0–3 years or fresh graduate (Education first)'],['exp','3+ years (Skills first, Education last)'],['senior','Senior or career change (adds Summary)']].map(([v,t])=>`<option value="${v}"${S.d.level===v?' selected':''}>${t}</option>`).join('')}</select></label>
+<label class="full" for="photo">Photo <small>optional, cropped to a square</small><input id="photo" type="file" accept="image/*"></label></div>${S.d.photo?'<div class="row"><button type="button" data-a="nophoto">Remove photo</button></div>':''}</section>
+<section><h2>Profile</h2><div class="g">${fld('summary','Short summary',{h:'2 to 3 sentences',r:4,full:1})}</div></section>${list('work')+list('projects')+list('edu')}
+<section><h2>Skills and more</h2><div class="g">${fld('skills','Skills',{h:'one per line',r:5,full:1})+fld('training','Trainings and certificates',{h:'one per line',r:3,full:1})+fld('personal','Personal details',{h:'optional, only if the employer asks. Example: Civil status: Single',r:3,full:1})}</div></section>${list('refs')}
+<section><h2>Job post</h2><div class="g">${fld('jobpost','Paste the job post',{h:'optional, used to check keywords. Not printed',r:4,full:1})}</div></section>`;
+ $('undo').hidden=!prev;$('samp').hidden=!S.sample;$('paper').value=S.paper}
+function draw(){
+  if(!meas)return;
+  result=fit(S.d,S.design,S.color,S.paper);
+  $('pages').innerHTML=result.pg.map(p=>svg(result,p)).join('');
+  const tips=checks(S.d,standard(S.d,S.paper).pg.length);$('chkt').textContent=tips.length?`Writing check: ${tips.length} to fix`:'Writing check: all clear';$('tips').innerHTML=(tips.length?tips:['Still proofread spelling, dates and numbers.']).map(t=>`<li>${esc(t)}</li>`).join('');
+  const gone=dropped(S.d);$('lost').hidden=!gone.length;$('lost').textContent=`These characters will be missing from the PDF and Word file: ${gone.slice(0,12).join(' ')}`;
+  const out=[S.d.photo&&'photo',S.d.address.trim()&&'address',S.d.refs.some(x=>x.name.trim())&&'references',S.d.personal.trim()&&'personal details',S.d.level!=='senior'&&S.d.summary.trim()&&'summary'].filter(Boolean);
+  $('left').textContent=(S.design==='std'&&out.length?`Skill standard leaves out: ${out.join(', ')}. `:'')+(S.design!=='std'?'Word file always uses the Skill standard layout.':'');
+  $('designs').innerHTML=DES.map(([id,n])=>{const r=fit(S.d.name.trim()?S.d:SAMPLE,id,S.color,S.paper);return `<button type="button" id="d-${id}" data-d="${id}" aria-pressed="${id===S.design}">${svg(r,r.pg[0])}${n}</button>`}).join('');
+  const miss=[['name','name'],['phone','phone'],['email','email']].filter(([k])=>!S.d[k].trim()).map(x=>x[1]),n=result.pg.length;
+  $('msg').textContent=(n===1?'Fits on 1 page.':`Runs to ${n} pages. Shorten the text to get 1.`)+(miss.length?` Still missing: ${miss.join(', ')}.`:'')}
+const colors=()=>{$('colors').innerHTML=COL.map(([c,n])=>`<button type="button" id="c-${n}" data-c="${c}" aria-label="${n}" aria-pressed="${c===S.color}"><i style="background:${c}"></i></button>`).join('')};
+const CKEY='resume-form-unused';
+const saved=()=>{try{return JSON.parse(localStorage.getItem(CKEY))||{}}catch{return {}}};
+const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const customers=()=>{};
+const save=()=>{let ok=true;
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}
+  if(0){S.id||=newId();const all=saved();all[S.id]={d:S.d,design:S.design,color:S.color,paper:S.paper,at:Date.now()};try{localStorage.setItem(CKEY,JSON.stringify(all))}catch{ok=false}}
+  $('store').hidden=ok;$('store').textContent=ok?'':'Not saved: this browser is full or blocks storage. Download the files before leaving.';
+  customers();window.claude?.hot?.snapshot?.(()=>S)};
+const flush=()=>{clearTimeout(timer);save()};
+const soon=()=>{clearTimeout(timer);timer=setTimeout(()=>{draw();save()},180)};
+const now=f=>{draw();save();f&&$(f)?.focus({preventScroll:true})};
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;if(p==='name'&&S.sample){S.sample=false;$('samp').hidden=true}const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],S.d)[l]=e.target.value;soon()});
+$('form').addEventListener('change',async e=>{if(e.target.id!=='photo'||!e.target.files[0])return;try{const b=await createImageBitmap(e.target.files[0]),s=Math.min(b.width,b.height),c=document.createElement('canvas');c.width=c.height=420;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,420,420);x.drawImage(b,(b.width-s)/2,(b.height-s)/3,s,s,0,0,420,420);S.d.photo=c.toDataURL('image/jpeg',.88);form();now('photo')}catch{$('msg').textContent='That photo could not be opened. Try a JPG or PNG.'}});
+$('form').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,k}=b.dataset,i=+b.dataset.i;let f='add-'+k;
+  if(a==='bullet'){const w=$('bw'+i).value.trim(),n=$('bn'+i).value.trim();if(!w){$('bw'+i).focus();return}prev=structuredClone(S);const e=S.d.work[i];e.details=(e.details.trim()?e.details.trim()+'\n':'')+$('bv'+i).value+' '+w+(n?', '+n:'');form();now(`f-work-${i}-details`);return}
+  if(a!=='add')prev=structuredClone(S);
+  if(a==='add'){S.d[k].push({...BLANK[k]});f=`f-${k}-${S.d[k].length-1}-${Object.keys(BLANK[k])[0]}`}
+  if(a==='del')S.d[k].splice(i,1);if(a==='up')S.d[k].splice(i-1,0,S.d[k].splice(i,1)[0]);if(a==='nophoto'){S.d.photo='';f='photo'}
+  form();now(f)});
+$('designs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const x=$('designs').scrollLeft;S.design=b.dataset.d;now(b.id);$('designs').scrollLeft=x}});
+$('colors').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.color=b.dataset.c;colors();now(b.id)}});
+$('paper').addEventListener('change',e=>{S.paper=e.target.value;now()});
+$('fresh').addEventListener('click',()=>{flush();prev=structuredClone(S);S={...S,id:newId(),d:empty(),sample:false};form();now('f-name')});
+$('undo').addEventListener('click',()=>{if(prev){S=prev;prev=null;form();colors();now()}});
+$('see').addEventListener('click',()=>$('side').scrollIntoView());
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+    flush();const miss=['name','phone'].filter(k=>!S.d[k].trim());
+    if(miss.length){$('msg').textContent='Add your '+miss.join(' and ')+' first.';$('f-'+miss[0]).focus();return}
+    const t='RESUME1:'+JSON.stringify({d:{...S.d,photo:''},design:S.design,color:S.color,paper:S.paper}),done='Copied. Paste it in our chat'+(S.d.photo?' and send your photo there too.':'.');
+    try{await navigator.clipboard.writeText(t);$('msg').textContent=done;b.textContent='Copied';setTimeout(()=>b.textContent='Copy my details',2000)}
+    catch{const o=$('out');o.hidden=false;o.value=t;o.focus();o.select();$('msg').textContent='Press and hold the box, choose Copy, then paste it in our chat.';o.scrollIntoView({block:'center'})}}));
+  const fix=d=>{d={...empty(),...d};for(const k of Object.keys(BLANK))d[k]=d[k].map(e=>({...BLANK[k],...e}));return d};
+function start(h){let s=h&&h.d?h:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(s&&s.d)S={...S,...s,d:{...empty(),...s.d}};else S.d={...empty(),work:[{...BLANK.work}],edu:[{...BLANK.edu}]};
+  S.d=fix(S.d);
+  form();colors();save();
+  if(window.jspdf){meas=new jspdf.jsPDF({unit:'pt'});draw()}else $('msg').textContent='The PDF maker did not load. Check your connection and reload.';
+  window.claude?.hot?.snapshot?.(()=>S);
+  $('price').textContent=PRICE?'Price: '+PRICE:''}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}</script></body></html>
