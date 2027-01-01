@@ -215,7 +215,7 @@ function draw(){
   const tips=checks(S.d,standard(S.d,S.paper).pg.length);$('chkt').textContent=tips.length?`Writing check: ${tips.length} to fix`:'Writing check: all clear';$('tips').innerHTML=(tips.length?tips:['Still proofread spelling, dates and numbers.']).map(t=>`<li>${esc(t)}</li>`).join('');
   const gone=dropped(S.d);$('lost').hidden=!gone.length;$('lost').textContent=`These characters will be missing from the PDF and Word file: ${gone.slice(0,12).join(' ')}`;
   const out=[S.d.photo&&'photo',S.d.address.trim()&&'address',S.d.refs.some(x=>x.name.trim())&&'references',S.d.personal.trim()&&'personal details',S.d.level!=='senior'&&S.d.summary.trim()&&'summary'].filter(Boolean);
-  $('left').textContent=(S.design==='std'&&out.length?`Skill standard leaves out: ${out.join(', ')}. `:'')+(S.design!=='std'?'Word file always uses the Skill standard layout.':'');
+  $('left').textContent=(S.design==='std'&&out.length?`Standard leaves out: ${out.join(', ')}. `:'')+'';
   $('designs').innerHTML=DES.map(([id,n])=>{const r=fit(S.d.name.trim()?S.d:SAMPLE,id,S.color,S.paper);return `<button type="button" id="d-${id}" data-d="${id}" aria-pressed="${id===S.design}">${svg(r,r.pg[0])}${n}</button>`}).join('');
   const miss=[['name','name'],['phone','phone'],['email','email']].filter(([k])=>!S.d[k].trim()).map(x=>x[1]),n=result.pg.length;
   $('msg').textContent=(n===1?'Fits on 1 page.':`Runs to ${n} pages. Shorten the text to get 1.`)+(miss.length?` Still missing: ${miss.join(', ')}.`:'')}
