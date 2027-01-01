@@ -49,7 +49,7 @@ summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#tips{marg
 @media(min-width:681px) and (max-height:700px){.bar{display:flex;gap:8px;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.bar button{flex:1}aside{position:static}#pages{max-height:none}}
 @media(max-width:680px){main.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}#pages{max-height:none}
 .bar{display:flex;gap:8px;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.bar button{flex:1}}
-.steps a,.msgr a{color:inherit}.msgr{font-weight:700;text-align:center}
+h1{text-wrap:balance}.steps a,.msgr a{color:inherit}.msgr{font-weight:700;text-align:center}
 /* Keep OFL.txt with this file. */
 :root { --taste-gap-familjengrotesk: -0.025em; }
 .ts-title {
@@ -111,15 +111,15 @@ auto();if(m.addEventListener)m.addEventListener('change',auto);
 document.addEventListener('DOMContentLoaded',auto);
 document.addEventListener('click',function(e){if(!e.target.closest('#theme'))return;s=d.getAttribute('data-theme')=='dark'?'light':'dark';try{localStorage.setItem('theme',s)}catch(e){}set(s)})})()</script>
 </head><body>
-<header><button type="button" id="theme" aria-label="Dark mode" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;background:none"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><div class="wrap"><h1>Gawin natin ang resume mo</h1>
-<ol class="steps"><li>Sagutan</li><li>Copy my details</li><li><a href="https://m.me/resumenamaayos.ph">I-PM sa akin</a></li></ol>
-<p id="price"></p><p class="mute">Walang login at walang naka-save. Kapag ni-refresh o sinara mo, mabubura ang tinype mo.</p>
+<header><button type="button" id="theme" aria-label="Dark mode" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;background:none"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><div class="wrap"><h1>Ipagawa na ang resume mo</h1>
+<ol class="steps"><li>Fill-up</li><li>Copy my details</li><li><a href="https://m.me/resumenamaayos.ph">I-send sa akin</a></li></ol>
+<p id="price"></p><p class="mute">No need mag-login. Hindi rin nase-save ang tina-type mo, kaya mawawala ’to pag ni-refresh o sinara mo.</p>
 <div class="row"><button id="fresh">Burahin lahat</button><button id="undo" hidden>Ibalik</button><span class="mute" id="samp" hidden></span></div><p id="store" role="alert" hidden></p></div></header>
-<div class="pick"><div class="wrap"><p class="mute" style="margin:0 0 6px 4px">Pumili ng design. I-swipe para makita lahat ng 13.</p><div id="designs" role="group" aria-label="Design"></div>
+<div class="pick"><div class="wrap"><p class="mute" style="margin:0 0 6px 4px">Pili ka ng design. Swipe mo lang, 13 ’yan.</p><div id="designs" role="group" aria-label="Design"></div>
 <div class="opts"><div id="colors" role="group" aria-label="Colour"></div>
 <label for="paper">Papel <select id="paper"><option value="a4">A4</option><option value="letter">Letter (short)</option></select></label></div></div></div>
 <main class="wrap"><form id="form" autocomplete="off"></form>
-<aside id="side"><div class="row" style="margin:0 0 8px"><button class="go cp">Copy my details</button></div><textarea id="out" rows="4" readonly hidden aria-label="Your details"></textarea><p class="msgr"><a href="https://m.me/resumenamaayos.ph">Buksan ang Messenger</a></p><p class="mute">Ise-send ko ang files sa loob ng 24 oras pagkabayad. Libre ang isang revision sa loob ng 3 araw. Ang Word file ay simpleng layout; ang napiling design ay nasa PDF.</p><p id="msg" role="status">Loading the PDF maker…</p><p id="lost" role="alert" hidden></p><p class="mute" id="left"></p><details id="chk" hidden><summary id="chkt">Writing check</summary><ul id="tips"></ul></details><div id="pages" tabindex="0" aria-label="Resume preview"></div></aside></main>
+<aside id="side"><div class="row" style="margin:0 0 8px"><button class="go cp">Copy my details</button></div><textarea id="out" rows="4" readonly hidden aria-label="Your details"></textarea><p class="msgr"><a href="https://m.me/resumenamaayos.ph">I-send na sa Messenger ko</a></p><p class="mute">Ise-send ko ang files within 24 hours pagkabayad mo. Free ang isang revision within 3 days. Makikita sa PDF ang design na pinili mo, simple layout naman ang Word file.</p><p id="msg" role="status">Loading the PDF maker…</p><p id="lost" role="alert" hidden></p><p class="mute" id="left"></p><details id="chk" hidden><summary id="chkt">Writing check</summary><ul id="tips"></ul></details><div id="pages" tabindex="0" aria-label="Resume preview"></div></aside></main>
 <div class="bar"><button id="see">Preview</button><button class="go cp">Copy my details</button></div>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.1/dist/jspdf.umd.min.js"></script>
 <script>{
@@ -257,19 +257,19 @@ const svg=(r,p)=>`<svg viewBox="0 0 ${r.W} ${r.H}" aria-hidden="true">`+p.map(o=
 /* ---------- form ---------- */
 const fld=(p,l,o={})=>{const v=p.split('.').reduce((a,b)=>a[b],S.d),id='f-'+p.replace(/\./g,'-');
   return `<label class="${o.full?'full':''}" for="${id}">${l}${o.h?` <small>${o.h}</small>`:''}${o.r?`<textarea id="${id}" data-p="${p}" rows="${o.r}">${esc(v)}</textarea>`:`<input id="${id}" data-p="${p}" type="${o.t||'text'}" value="${esc(v)}">`}</label>`};
-const LISTS={work:['Trabaho','Magdagdag ng trabaho',i=>fld(`work.${i}.title`,'Posisyon')+fld(`work.${i}.dates`,'Kailan')+fld(`work.${i}.company`,'Company')+fld(`work.${i}.location`,'City or “Remote”')+fld(`work.${i}.details`,'Ano ang ginawa mo',{h:'isa bawat linya, may bilang kung kaya',r:5,full:1})+builder(i)+fld(`work.${i}.tools`,'Tools or systems used',{h:'kung meron',full:1})],
- edu:['Pag-aaral','Magdagdag ng school',i=>fld(`edu.${i}.school`,'School',{full:1})+fld(`edu.${i}.course`,'Course o strand')+fld(`edu.${i}.dates`,'Taon')],
- projects:['Projects (kung meron)','Magdagdag ng project',i=>fld(`projects.${i}.name`,'Project name',{full:1})+fld(`projects.${i}.details`,'What was built or done',{h:'isa bawat linya',r:3,full:1})+fld(`projects.${i}.tools`,'Tools used',{full:1})],
- refs:['Character references','Magdagdag ng reference',i=>fld(`refs.${i}.name`,'Name')+fld(`refs.${i}.contact`,'Contact number')+fld(`refs.${i}.role`,'Position and company',{full:1})]};
+const LISTS={work:['Work experience','Add pa ng work',i=>fld(`work.${i}.title`,'Position')+fld(`work.${i}.dates`,'Kailan')+fld(`work.${i}.company`,'Company')+fld(`work.${i}.location`,'City o “Remote”')+fld(`work.${i}.details`,'Anong ginawa mo dun?',{h:'isa per line, lagyan ng number kung kaya',r:5,full:1})+builder(i)+fld(`work.${i}.tools`,'Tools o system na ginamit',{h:'kung meron',full:1})],
+ edu:['Education','Add pa ng school',i=>fld(`edu.${i}.school`,'School',{full:1})+fld(`edu.${i}.course`,'Course o strand')+fld(`edu.${i}.dates`,'Taon')],
+ projects:['Projects (kung meron)','Add pa ng project',i=>fld(`projects.${i}.name`,'Project name',{full:1})+fld(`projects.${i}.details`,'What was built or done',{h:'isa per line',r:3,full:1})+fld(`projects.${i}.tools`,'Tools used',{full:1})],
+ refs:['Character references','Add pa ng reference',i=>fld(`refs.${i}.name`,'Name')+fld(`refs.${i}.contact`,'Contact number')+fld(`refs.${i}.role`,'Position and company',{full:1})]};
 const VERBS=['Served','Processed','Managed','Prepared','Organized','Resolved','Trained','Supervised','Built','Developed','Created','Recorded','Maintained','Reduced','Increased','Delivered'];
-const builder=i=>`<div class="full g" style="margin:0"><label for="bv${i}">Tulong sa bullet: verb<select id="bv${i}">${VERBS.map(v=>`<option>${v}</option>`).join('')}</select></label><label for="bw${i}">Ano<input id="bw${i}" placeholder="grocery customers at checkout"></label><label class="full" for="bn${i}">Bilang o resulta<input id="bn${i}" placeholder="about 80 per shift"></label><div class="full"><button type="button" data-a="bullet" data-k="work" data-i="${i}">Idagdag</button></div></div>`;
-const list=k=>`<section><h2>${LISTS[k][0]}</h2>${S.d[k].map((_,i)=>`<div class="item"><div class="g">${LISTS[k][2](i)}</div><div class="row">${i?`<button type="button" data-a="up" data-k="${k}" data-i="${i}">Iakyat</button>`:''}<button type="button" data-a="del" data-k="${k}" data-i="${i}">Alisin</button></div></div>`).join('')}<button type="button" data-a="add" data-k="${k}" id="add-${k}">${LISTS[k][1]}</button></section>`;
-function form(){$('form').innerHTML=`<section><h2>Paano ka makokontak</h2><div class="g">${fld('name','Buong pangalan',{full:1})+fld('job','Trabahong ina-applyan',{full:1})+fld('phone','Phone number',{t:'tel'})+fld('email','Email',{t:'email'})+fld('address','Tirahan o city',{full:1})+fld('links','LinkedIn o portfolio',{h:'optional, one per line',r:2,full:1})}
+const builder=i=>`<div class="full g" style="margin:0"><label for="bv${i}">Help sa bullet: verb<select id="bv${i}">${VERBS.map(v=>`<option>${v}</option>`).join('')}</select></label><label for="bw${i}">Ano<input id="bw${i}" placeholder="grocery customers at checkout"></label><label class="full" for="bn${i}">Number o result<input id="bn${i}" placeholder="about 80 per shift"></label><div class="full"><button type="button" data-a="bullet" data-k="work" data-i="${i}">Add</button></div></div>`;
+const list=k=>`<section><h2>${LISTS[k][0]}</h2>${S.d[k].map((_,i)=>`<div class="item"><div class="g">${LISTS[k][2](i)}</div><div class="row">${i?`<button type="button" data-a="up" data-k="${k}" data-i="${i}">Iakyat</button>`:''}<button type="button" data-a="del" data-k="${k}" data-i="${i}">Tanggalin</button></div></div>`).join('')}<button type="button" data-a="add" data-k="${k}" id="add-${k}">${LISTS[k][1]}</button></section>`;
+function form(){$('form').innerHTML=`<section><h2>Paano ka ma-contact</h2><div class="g">${fld('name','Full name mo',{full:1})+fld('job','Ina-applyan mong work',{full:1})+fld('phone','Phone number',{t:'tel'})+fld('email','Email',{t:'email'})+fld('address','City o address',{full:1})+fld('links','LinkedIn o portfolio',{h:'optional, isa per line',r:2,full:1})}
 <label class="full" for="f-level">Experience level<select id="f-level" data-p="level">${[['junior','0–3 years or fresh graduate (Education first)'],['exp','3+ years (Skills first, Education last)'],['senior','Senior or career change (adds Summary)']].map(([v,t])=>`<option value="${v}"${S.d.level===v?' selected':''}>${t}</option>`).join('')}</select></label>
-<label class="full" for="photo">Photo <small>optional, gagawing square</small><input id="photo" type="file" accept="image/*"></label></div>${S.d.photo?'<div class="row"><button type="button" data-a="nophoto">Alisin ang photo</button></div>':''}</section>
-<section><h2>Tungkol sa iyo</h2><div class="g">${fld('summary','Maikling pakilala',{h:'2 hanggang 3 pangungusap',r:4,full:1})}</div></section>${list('work')+list('projects')+list('edu')}
-<section><h2>Skills at iba pa</h2><div class="g">${fld('skills','Skills',{h:'isa bawat linya',r:5,full:1})+fld('training','Trainings at certificates',{h:'isa bawat linya',r:3,full:1})+fld('personal','Personal details',{h:'kung hinihingi lang ng employer. Halimbawa: Civil status: Single',r:3,full:1})}</div></section>${list('refs')}
-<section><h2>Job post (kung meron)</h2><div class="g">${fld('jobpost','I-paste ang job post',{h:'hindi ito ipi-print',r:4,full:1})}</div></section>`;
+<label class="full" for="photo">Photo <small>optional lang, ica-crop na square</small><input id="photo" type="file" accept="image/*"></label></div>${S.d.photo?'<div class="row"><button type="button" data-a="nophoto">Tanggalin ang photo</button></div>':''}</section>
+<section><h2>About sa ’yo</h2><div class="g">${fld('summary','Intro mo',{h:'2-3 sentences lang',r:4,full:1})}</div></section>${list('work')+list('projects')+list('edu')}
+<section><h2>Skills at iba pa</h2><div class="g">${fld('skills','Skills',{h:'isa per line',r:5,full:1})+fld('training','Trainings at certificates',{h:'isa per line',r:3,full:1})+fld('personal','Personal details',{h:'kung hanap lang ng employer. Example: Civil status: Single',r:3,full:1})}</div></section>${list('refs')}
+<section><h2>Job post (kung meron)</h2><div class="g">${fld('jobpost','I-paste mo ang job post',{h:'hindi ’to isasama sa print',r:4,full:1})}</div></section>`;
  $('undo').hidden=!prev;$('samp').hidden=!S.sample;$('paper').value=S.paper}
 function draw(){
   if(!meas)return;
@@ -281,7 +281,7 @@ function draw(){
   $('left').textContent=(S.design==='std'&&out.length?`Standard leaves out: ${out.join(', ')}. `:'')+'';
   $('designs').innerHTML=DES.map(([id,n])=>{const r=fit(S.d.name.trim()?S.d:SAMPLE,id,S.color,S.paper);return `<button type="button" id="d-${id}" data-d="${id}" aria-pressed="${id===S.design}">${svg(r,r.pg[0])}${n}</button>`}).join('');
   const miss=[['name','pangalan'],['phone','phone'],['email','email']].filter(([k])=>!S.d[k].trim()).map(x=>x[1]),n=result.pg.length;
-  $('msg').textContent=(n===1?'Kasya sa 1 page.':`Umabot sa ${n} pages. Paikliin para maging 1.`)+(miss.length?` Kulang pa: ${miss.join(', ')}.`:'')}
+  $('msg').textContent=(n===1?'Pasok sa 1 page!':`Umabot sa ${n} pages. Paiksian para 1 page lang.`)+(miss.length?` Kulang pa: ${miss.join(', ')}.`:'')}
 const colors=()=>{$('colors').innerHTML=COL.map(([c,n])=>`<button type="button" id="c-${n}" data-c="${c}" aria-label="${n}" aria-pressed="${c===S.color}"><i style="background:${c}"></i></button>`).join('')};
 const CKEY='resume-form-unused';
 const saved=()=>{try{return JSON.parse(localStorage.getItem(CKEY))||{}}catch{return {}}};
@@ -312,17 +312,17 @@ $('undo').addEventListener('click',()=>{if(prev){S=prev;prev=null;form();colors(
 $('see').addEventListener('click',()=>$('side').scrollIntoView());
 document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
     flush();const miss=['name','phone'].filter(k=>!S.d[k].trim()),word={name:'pangalan',phone:'phone number'};
-    if(miss.length){$('msg').textContent='Ilagay muna ang '+miss.map(k=>word[k]).join(' at ')+' mo.';$('f-'+miss[0]).focus();return}
-    const t='RESUME1:'+JSON.stringify({d:{...S.d,photo:''},design:S.design,color:S.color,paper:S.paper}),done='Na-copy na! I-paste mo sa chat natin'+(S.d.photo?' at i-send din ang photo mo.':'.');
+    if(miss.length){$('msg').textContent='Lagay mo muna ang '+miss.map(k=>word[k]).join(' at ')+' mo.';$('f-'+miss[0]).focus();return}
+    const t='RESUME1:'+JSON.stringify({d:{...S.d,photo:''},design:S.design,color:S.color,paper:S.paper}),done='Na-copy na! Paste mo na sa chat natin'+(S.d.photo?' at i-send din ang photo mo.':'.');
     try{await navigator.clipboard.writeText(t);$('msg').textContent=done;b.textContent='Na-copy na!';setTimeout(()=>b.textContent='Copy my details',2000)}
-    catch{const o=$('out');o.hidden=false;o.value=t;o.focus();o.select();$('msg').textContent='Press and hold the box, choose Copy, then paste it in our chat.';o.scrollIntoView({block:'center'})}}));
+    catch{const o=$('out');o.hidden=false;o.value=t;o.focus();o.select();$('msg').textContent='Pindutin nang matagal ang box, piliin ang Copy, tapos paste mo sa chat natin.';o.scrollIntoView({block:'center'})}}));
   const fix=d=>{d={...empty(),...d};for(const k of Object.keys(BLANK))d[k]=d[k].map(e=>({...BLANK[k],...e}));return d};
 function start(h){let s=h&&h.d?h:null;try{localStorage.removeItem(KEY)}catch{}
   if(s&&s.d)S={...S,...s,d:{...empty(),...s.d}};else S.d={...empty(),work:[{...BLANK.work}],edu:[{...BLANK.edu}]};
   S.d=fix(S.d);
   form();colors();save();
-  if(window.jspdf){meas=new jspdf.jsPDF({unit:'pt'});draw()}else $('msg').textContent='The PDF maker did not load. Check your connection and reload.';
+  if(window.jspdf){meas=new jspdf.jsPDF({unit:'pt'});draw()}else $('msg').textContent='Hindi nag-load ang preview. Check mo ang net mo, tapos i-refresh.';
   window.claude?.hot?.snapshot?.(()=>S);
-  $('price').innerHTML=PRICE?`<strong>${PRICE}</strong> PDF + Word`:''}
+  $('price').innerHTML=PRICE?`<strong>${PRICE}</strong> lang, PDF + Word`:''}
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }</script></body></html>
