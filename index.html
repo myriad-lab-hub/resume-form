@@ -50,7 +50,7 @@ summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#tips{marg
 </style></head><body>
 <header><div class="wrap"><h1>Resume form</h1>
 <p>Fill in the form, pick a design, then tap <b>Copy my details</b> and send it to me in chat. After payment I send your PDF and Word files.</p>
-<p id="price"></p><p class="mute">No login needed. Your details stay on this device until you send them.</p>
+<p id="price"></p><p class="mute">No login needed. Nothing you type is saved. Refreshing or closing this page clears it.</p>
 <div class="row"><button id="fresh">Clear the form</button><button id="undo" hidden>Undo</button><span class="mute" id="samp" hidden></span></div><p id="store" role="alert" hidden></p></div></header>
 <div class="pick"><div class="wrap"><p class="mute" style="margin:0 0 6px 4px">13 designs. Scroll sideways to see them all.</p><div id="designs" role="group" aria-label="Design"></div>
 <div class="opts"><div id="colors" role="group" aria-label="Colour"></div>
@@ -225,7 +225,7 @@ const saved=()=>{try{return JSON.parse(localStorage.getItem(CKEY))||{}}catch{ret
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const customers=()=>{};
 const save=()=>{let ok=true;
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}
+  
   if(0){S.id||=newId();const all=saved();all[S.id]={d:S.d,design:S.design,color:S.color,paper:S.paper,at:Date.now()};try{localStorage.setItem(CKEY,JSON.stringify(all))}catch{ok=false}}
   $('store').hidden=ok;$('store').textContent=ok?'':'Not saved: this browser is full or blocks storage. Download the files before leaving.';
   customers();window.claude?.hot?.snapshot?.(()=>S)};
@@ -254,7 +254,7 @@ document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>
     try{await navigator.clipboard.writeText(t);$('msg').textContent=done;b.textContent='Copied';setTimeout(()=>b.textContent='Copy my details',2000)}
     catch{const o=$('out');o.hidden=false;o.value=t;o.focus();o.select();$('msg').textContent='Press and hold the box, choose Copy, then paste it in our chat.';o.scrollIntoView({block:'center'})}}));
   const fix=d=>{d={...empty(),...d};for(const k of Object.keys(BLANK))d[k]=d[k].map(e=>({...BLANK[k],...e}));return d};
-function start(h){let s=h&&h.d?h:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+function start(h){let s=h&&h.d?h:null;try{localStorage.removeItem(KEY)}catch{}
   if(s&&s.d)S={...S,...s,d:{...empty(),...s.d}};else S.d={...empty(),work:[{...BLANK.work}],edu:[{...BLANK.edu}]};
   S.d=fix(S.d);
   form();colors();save();
