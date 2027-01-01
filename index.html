@@ -49,6 +49,7 @@ summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}#tips{marg
 @media(min-width:681px) and (max-height:700px){.bar{display:flex;gap:8px;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.bar button{flex:1}aside{position:static}#pages{max-height:none}}
 @media(max-width:680px){main.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}#pages{max-height:none}
 .bar{display:flex;gap:8px;position:fixed;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.bar button{flex:1}}
+.steps a,.msgr a{color:inherit}.msgr{font-weight:700;text-align:center}
 /* Keep OFL.txt with this file. */
 :root { --taste-gap-familjengrotesk: -0.025em; }
 .ts-title {
@@ -111,14 +112,14 @@ document.addEventListener('DOMContentLoaded',auto);
 document.addEventListener('click',function(e){if(!e.target.closest('#theme'))return;s=d.getAttribute('data-theme')=='dark'?'light':'dark';try{localStorage.setItem('theme',s)}catch(e){}set(s)})})()</script>
 </head><body>
 <header><button type="button" id="theme" aria-label="Dark mode" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;background:none"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><div class="wrap"><h1>Gawin natin ang resume mo</h1>
-<ol class="steps"><li>Sagutan</li><li>Copy my details</li><li>I-PM sa akin</li></ol>
+<ol class="steps"><li>Sagutan</li><li>Copy my details</li><li><a href="https://m.me/resumenamaayos.ph">I-PM sa akin</a></li></ol>
 <p id="price"></p><p class="mute">Walang login at walang naka-save. Kapag ni-refresh o sinara mo, mabubura ang tinype mo.</p>
 <div class="row"><button id="fresh">Burahin lahat</button><button id="undo" hidden>Ibalik</button><span class="mute" id="samp" hidden></span></div><p id="store" role="alert" hidden></p></div></header>
 <div class="pick"><div class="wrap"><p class="mute" style="margin:0 0 6px 4px">Pumili ng design. I-swipe para makita lahat ng 13.</p><div id="designs" role="group" aria-label="Design"></div>
 <div class="opts"><div id="colors" role="group" aria-label="Colour"></div>
 <label for="paper">Papel <select id="paper"><option value="a4">A4</option><option value="letter">Letter (short)</option></select></label></div></div></div>
 <main class="wrap"><form id="form" autocomplete="off"></form>
-<aside id="side"><div class="row" style="margin:0 0 8px"><button class="go cp">Copy my details</button></div><textarea id="out" rows="4" readonly hidden aria-label="Your details"></textarea><p id="msg" role="status">Loading the PDF maker…</p><p id="lost" role="alert" hidden></p><p class="mute" id="left"></p><details id="chk" hidden><summary id="chkt">Writing check</summary><ul id="tips"></ul></details><div id="pages" tabindex="0" aria-label="Resume preview"></div></aside></main>
+<aside id="side"><div class="row" style="margin:0 0 8px"><button class="go cp">Copy my details</button></div><textarea id="out" rows="4" readonly hidden aria-label="Your details"></textarea><p class="msgr"><a href="https://m.me/resumenamaayos.ph">Buksan ang Messenger</a></p><p class="mute">Ise-send ko ang files sa loob ng 24 oras pagkabayad. Libre ang isang revision sa loob ng 3 araw. Ang Word file ay simpleng layout; ang napiling design ay nasa PDF.</p><p id="msg" role="status">Loading the PDF maker…</p><p id="lost" role="alert" hidden></p><p class="mute" id="left"></p><details id="chk" hidden><summary id="chkt">Writing check</summary><ul id="tips"></ul></details><div id="pages" tabindex="0" aria-label="Resume preview"></div></aside></main>
 <div class="bar"><button id="see">Preview</button><button class="go cp">Copy my details</button></div>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.1/dist/jspdf.umd.min.js"></script>
 <script>{
