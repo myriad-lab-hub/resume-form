@@ -50,7 +50,7 @@ small{font-size:clamp(12px,1.7vh,15px);line-height:1.35;text-align:center;max-wi
 const r=document.querySelector('.reel'),t=r.firstElementChild,n=t.children.length;
 for(let k=0;k<2;k++)for(const x of [...t.children].slice(0,n))t.append(x.cloneNode(true));
 const one=()=>t.children[n].getBoundingClientRect().left-t.children[0].getBoundingClientRect().left;
-const still=matchMedia('(prefers-reduced-motion:reduce)'),SPEED=40,WAIT=500;
+const still=matchMedia('(prefers-reduced-motion:reduce)'),SPEED=40,WAIT=150;
 let pos=one(),until=0,held=false,last=0,from=null;
 r.scrollLeft=pos;
 const rest=()=>{until=performance.now()+WAIT};
